@@ -164,9 +164,9 @@ nav button[aria-selected=true]{color:var(--hot);box-shadow:inset 0 3px 0 var(--h
     <div class="tiles" id="mtot"></div>
     <ul class="ex meals" id="meals" style="margin-top:12px"></ul>
     <button class="primary" id="mlog" style="width:100%">Use these totals in this day's log</button>
-    <p class="note">Swap any protein for another (chicken ↔ fish ↔ lean beef ↔ eggs) and any carb for another (rice ↔ potato ↔ bread ↔ pasta) at the same portion. Water, black coffee and plain tea anytime.</p>
+    <p class="note">Each day is about 1,700–1,800 kcal and 130 g+ protein. Swap any protein for another (chicken ↔ fish ↔ lean beef ↔ eggs) and any carb for another (rice ↔ potato ↔ bread ↔ pasta) at the same portion. Water, black coffee and plain tea anytime.</p>
     <h2 id="shoptitle">Shopping list</h2>
-    <p class="sub">Shop Sunday or Monday. Prep chicken and rice for Mon + Thu on Monday, beef for Tue on Tuesday (freeze a portion for Saturday).</p>
+    <p class="sub">Shop Sunday. Prep twice a week (Sunday and Wednesday): grill 3 days of chicken, cook a pot of rice and quinoa, boil 6 eggs, wash and chop salad veg. On 20k-step days add ½ cup rice or a banana (about +100–150 kcal).</p>
     <div id="shop"></div>
   </section>
 
@@ -437,33 +437,48 @@ function renderWork(){
     return '<li class="'+(done?"met ":"")+(k===d?"now":"")+'"><span>'+(done?"✓ ":"")+esc(parse(k).toLocaleDateString(undefined,{weekday:"short"}))+'</span><span>'+esc(Q.title)+'</span></li>'}).join("");
 }
 const MEALS={
-  D1:{name:"Chicken and rice day",meals:[
-    ["12:00","Meal 1","Omelette: 3 eggs + 3 egg whites with tomato, onion and peppers · 1 small Arabic bread · 1 apple",540,35],
-    ["16:00","Snack","1 scoop protein shake with water · 1 banana",225,25],
-    ["19:30","Meal 2","200 g grilled chicken breast (cooked) · 1.5 cups cooked rice · big salad with 1 tsp olive oil",710,66],
-    ["Before 20:00","Extra","170 g Greek yogurt 0% · 1 tsp honey · small handful of almonds (15 g)",250,20]]},
-  D2:{name:"Fish day",meals:[
-    ["12:00","Meal 1","3 eggs scrambled · 100 g cottage cheese · 1 small Arabic bread · cucumber and tomato",560,38],
-    ["16:00","Snack","200 g Greek yogurt 0% · a handful of berries",200,22],
-    ["19:30","Meal 2","200 g salmon or hammour · 1 medium potato · roasted vegetables with 1 tsp olive oil",670,48],
-    ["Before 20:00","Extra","1 scoop protein shake · 1 apple or banana",220,25]]},
-  D3:{name:"Beef and lentils day",meals:[
-    ["12:00","Meal 1","1 can tuna in water mixed with 2 tbsp Greek yogurt, lemon and pepper · 2 slices wholegrain bread · cucumber and tomato · 1 piece of fruit",500,38],
-    ["16:00","Snack","1 scoop protein shake · 15 g nuts",210,27],
-    ["19:30","Meal 2","180 g lean beef mince (5%) cooked with onion, canned tomato and spices · 1 cup cooked rice · 1 cup lentil soup · vegetables",730,59],
-    ["Before 20:00","Extra","250 ml skimmed milk · 1 banana",190,9]]},
-  D4:{name:"Flexible / eating-out day",meals:[
-    ["12:00","Meal 1","Shish tawook sandwich (no fries, light garlic sauce) · 1 laban",550,36],
-    ["16:00","Snack","200 g Greek yogurt 0% · 1 banana",220,21],
-    ["19:30","Meal 2","200 g grilled chicken (cooked) · 1 cup cooked pasta with tomato sauce · side salad",720,62],
-    ["Before 20:00","Extra","1 scoop protein shake with water",120,25]]}
+  D1:{name:"Sun · Chicken salad + fish",meals:[
+    ["12:30","Meal 1","Grilled chicken salad: 150 g chicken breast (cooked), big bowl of leaves, tomato, cucumber, peppers, ½ cup chickpeas, 30 g feta, 1 tbsp olive oil + lemon",635,59],
+    ["16:00","Snack","1 scoop whey with water + 1 banana",225,26],
+    ["19:30","Meal 2","180 g grilled hammour or white fish · 1 cup cooked rice · roasted veg with 1 tsp olive oil · 1 cup lentil soup",670,58],
+    ["Before 20:00","Extra","200 g Greek yogurt 0% + 1 tsp honey + 15 g almonds",230,23]]},
+  D2:{name:"Mon · Tuna salad + chicken bowl",meals:[
+    ["12:30","Meal 1","Tuna salad: 1 can tuna in water, 2 boiled eggs, leaves, cucumber, tomato, ½ avocado, lemon + 1 tsp olive oil · 1 small Arabic bread",620,48],
+    ["16:00","Snack","200 g Greek yogurt 0% + 100 g berries + 2 dates",300,22],
+    ["19:30","Meal 2","Chicken bowl: 200 g grilled chicken (cooked) · 1 cup cooked rice · side salad with 1 tsp olive oil",620,68],
+    ["Before 20:00","Extra","1 scoop whey with water + 1 apple",215,25]]},
+  D3:{name:"Tue · Omelette + beef quinoa salad",meals:[
+    ["12:30","Meal 1","Omelette: 3 eggs + 3 egg whites with tomato, onion, spinach · 1 small Arabic bread · side salad with 1 tsp olive oil · 1 apple",605,35],
+    ["16:00","Snack","1 scoop whey with water + 1 banana",225,26],
+    ["19:30","Meal 2","Beef quinoa salad: 180 g lean beef mince 5% (raw weight) cooked with cumin and paprika · 1 cup cooked quinoa · big salad with 1 tbsp olive oil dressing · 2 tbsp hummus",705,49],
+    ["Before 20:00","Extra","200 g Greek yogurt 0% + 15 g almonds",210,23]]},
+  D4:{name:"Wed · Shrimp salad + salmon",meals:[
+    ["12:30","Meal 1","Shrimp salad: 200 g cooked shrimp, leaves, tomato, cucumber, ½ avocado, 1 tbsp olive oil + lemon · 1 medium boiled potato",650,51],
+    ["16:00","Snack","1 scoop whey with water + 15 g almonds",210,28],
+    ["19:30","Meal 2","150 g baked salmon · ½ cup cooked rice · 1 small Arabic bread · roasted veg with 1 tsp olive oil",640,43],
+    ["Before 20:00","Extra","200 g Greek yogurt 0% + 1 banana",225,21]]},
+  D5:{name:"Thu · Eating-out day",meals:[
+    ["12:30","Meal 1","Shish tawook plate: grilled chicken, salad, 2 tbsp hummus, ½ Arabic bread, garlic sauce on the side (1 tbsp), no fries",700,60],
+    ["16:00","Snack","1 scoop whey with water + 1 banana",225,26],
+    ["19:30","Meal 2","Big chicken salad: 150 g chicken (cooked), leaves and veg, ½ cup chickpeas, 1 tbsp olive oil + lemon",555,55],
+    ["Before 20:00","Extra","200 g Greek yogurt 0% + 2 dates",270,21]]},
+  D6:{name:"Fri · Chicken wrap + hammour",meals:[
+    ["12:30","Meal 1","Chicken wrap: 1 large wholewheat tortilla, 150 g chicken (cooked), lettuce, tomato, 2 tbsp yogurt-garlic sauce · side salad with 1 tsp olive oil",560,56],
+    ["16:00","Snack","200 g Greek yogurt 0% + berries + 1 tsp honey",190,21],
+    ["19:30","Meal 2","200 g grilled hammour · 1 cup cooked rice · salad with 1 tbsp olive oil · 1 cup lentil soup",770,62],
+    ["Before 20:00","Extra","1 scoop whey with water + 1 apple",215,25]]},
+  D7:{name:"Sat · Cheap home-cooked day",meals:[
+    ["12:30","Meal 1","Protein oats: 50 g oats cooked in 250 ml skimmed milk, 1 scoop whey stirred in, 1 sliced banana",505,42],
+    ["16:00","Snack","2 boiled eggs · cucumber sticks · 1 apple",235,12],
+    ["19:30","Meal 2","Chicken fajita bowl: 200 g chicken (cooked) with peppers and onion in 1 tsp oil · ½ cup rice · ½ cup chickpeas or beans · lettuce and salsa",675,73],
+    ["Before 20:00","Extra","200 g Greek yogurt 0% + berries + 15 g almonds",260,24]]}
 };
-const mealFor=s=>["D2","D1","D3","D2","D1","D4","D3"][parse(s).getDay()];
+const mealFor=s=>"D"+(parse(s).getDay()+1);
 const SHOP=[
-  ["Protein",["Chicken breast, ~900 g raw","Eggs, 18","Salmon or hammour fillets, ~400 g","Lean beef mince (5% fat), 400 g","Tuna in water, 2 cans","Greek yogurt 0%, ~1 kg","Cottage cheese, 1 small tub (~200 g)","Laban, 1–2 bottles","Skimmed milk, 1 L","Protein powder if running low (7 scoops a week)"]],
-  ["Carbs",["Rice, 500 g bag (lasts 1–2 weeks)","Arabic bread, 1 pack (freeze extras)","Wholegrain bread, 1 loaf (freeze extras)","Potatoes, 2 medium","Pasta, 500 g (lasts several weeks)","Red lentils, 250 g (or 2 cups ready lentil soup)"]],
-  ["Fruit and veg",["Bananas, 4","Apples, 3","Berries, 1 pack (frozen is fine)","Tomatoes, ~1 kg","Cucumbers, ~1 kg","Lettuce or salad leaves, 2 bags","Onions, 3","Bell peppers, 3","Broccoli, zucchini or carrots for roasting, ~1 kg","Lemons, 2"]],
-  ["Pantry (check what you have first)",["Olive oil","Honey","Almonds or mixed nuts, ~100 g","Canned chopped tomatoes, 1–2 cans","Tomato sauce for pasta, 1 jar","Spices: 7-spice, cumin, paprika, garlic powder","Coffee / tea"]]
+  ["Protein",["Chicken breast, ~1.2 kg raw","Eggs, 12","Hammour or white fish, ~400 g","Salmon fillet, 150 g","Shrimp, ~300 g raw (or 200 g cooked)","Lean beef mince (5% fat), 200 g","Tuna in water, 1–2 cans","Greek yogurt 0%, ~1.5 kg","Feta, 1 small pack","Skimmed milk, 1 L","Whey protein (about 7 scoops a week)"]],
+  ["Carbs",["Rice, 500 g bag (lasts 1–2 weeks)","Quinoa, 250 g","Arabic bread, 1 pack (freeze extras)","Wholewheat tortillas, 1 pack","Oats, small bag","Potatoes, 2 medium","Chickpeas, 2 cans","Red lentils, 250 g (or 2 cups ready lentil soup)"]],
+  ["Fruit and veg",["Bananas, 5","Apples, 4","Berries, 1 pack (frozen is fine)","Dates, small pack","Avocados, 2","Salad leaves, 3–4 bags","Tomatoes, ~1 kg","Cucumbers, ~1 kg","Bell peppers, 4","Onions, 3","Spinach, 1 bag","Broccoli, zucchini or carrots for roasting, ~1 kg","Lemons, 3"]],
+  ["Pantry (check what you have first)",["Olive oil","Honey","Almonds, ~100 g","Hummus, 1 tub","Salsa, 1 jar","Spices: cumin, paprika, 7-spice, garlic powder","Coffee / tea"]]
 ];
 let shop={};
 const monOf=s=>addD(s,-((parse(s).getDay()+6)%7));
